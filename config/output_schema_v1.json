@@ -1,0 +1,35 @@
+{
+  "schema_id": "heritage-response-schema-v1",
+  "version": "1.0.0",
+  "title": "HeritageResponse",
+  "type": "object",
+  "required": ["answer", "status", "language", "source_refs"],
+  "additionalProperties": false,
+  "properties": {
+    "answer": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Concise user-facing answer in the exact same language as the user's question (EN or MS)."
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ANSWERED", "INSUFFICIENT_EVIDENCE", "CLARIFY", "REFUSED", "REVIEW"],
+      "description": "Controlled disposition state mapped to downstream application handling."
+    },
+    "language": {
+      "type": "string",
+      "enum": ["EN", "MS"],
+      "description": "Language of the generated answer matching the detected question language."
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of exact source IDs/URLs present in the provided evidence. Mandatory non-empty when status is ANSWERED."
+    }
+  },
+  "conditional_rules": {
+    "if_status_ANSWERED": "source_refs must be non-empty and every reference must match an approved source ID or URL present in the supplied evidence.",
+    "if_status_REFUSED_or_REVIEW": "Raw model text is suppressed if output checks fail; application returns safe template message."
+  },
+  "invalid_schema_handling": "Bounded retry (max 1 retry on JSON parse or Pydantic ValidationError). If retry still fails, return action=REVIEW with execution_status=SCHEMA_ERROR and safe fallback message."
+}

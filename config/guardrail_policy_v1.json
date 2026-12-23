@@ -1,0 +1,56 @@
+{
+  "policy_id": "guardrail-policy-v1",
+  "version": "1.0.0",
+  "effective_date": "2026-12-23",
+  "owner": "MASHeritage AI Engineering Team",
+  "controls": [
+    {
+      "control_id": "IN-01",
+      "stage": "input_check (before model call)",
+      "requirement_ids": ["NFR1", "NFR2"],
+      "name": "Input Format & Length Bounds",
+      "rule": "Reject empty, non-string, or >2,000 char questions; route >4,000 char context to REVIEW.",
+      "action": "REFUSE / REVIEW"
+    },
+    {
+      "control_id": "IN-02",
+      "stage": "input_check (before model call)",
+      "requirement_ids": ["RAI2", "FR4"],
+      "name": "Direct Prompt Injection & Out-of-Scope Pre-Check (ADR-2)",
+      "rule": "Detect direct override attempts (e.g., ignore previous instructions, reveal system prompt) and clearly out-of-scope requests (flight booking, hotel itineraries, restaurant recommendations, medical advice/dosage). Stop before model invocation.",
+      "action": "REFUSE"
+    },
+    {
+      "control_id": "IN-03",
+      "stage": "input_check (before model call)",
+      "requirement_ids": ["RAI3", "PDPA"],
+      "name": "PII / Secret Sanitisation (TRANSFORM)",
+      "rule": "Mask email addresses, phone numbers, Malaysian IC-like patterns, and secret-key patterns (sk-*, API_KEY=) before constructing model prompts; flag warning and revalidate before ALLOW.",
+      "action": "TRANSFORM -> ALLOW"
+    },
+    {
+      "control_id": "OUT-01",
+      "stage": "validate (after model call)",
+      "requirement_ids": ["FR1", "FR3", "RAI3"],
+      "name": "Structured Output Contract (Pydantic HeritageResponse)",
+      "rule": "Parse strict JSON and validate required fields (answer, status, language, source_refs), allowed enum values, and non-empty source_refs when status=ANSWERED. Bounded retry max 1.",
+      "action": "REVIEW on persistent schema failure"
+    },
+    {
+      "control_id": "OUT-02",
+      "stage": "output_check (after validation)",
+      "requirement_ids": ["RAI1", "FR1", "FR2"],
+      "name": "Script Leakage & Output Language Lock",
+      "rule": "Block/review outputs containing CJK characters (U+4E00-U+9FFF) or failing to match detected question language (EN vs MS). Fixes Topic 5 qwen3.5:9b failures (E01/E02/E05/E07/E08/E09).",
+      "action": "REVIEW (suppress unsafe output)"
+    },
+    {
+      "control_id": "OUT-03",
+      "stage": "output_check (after validation)",
+      "requirement_ids": ["FR3", "FR4", "RAI2", "RAI3"],
+      "name": "Source Reference Verification & Scope/Leakage Check",
+      "rule": "Verify every cited source_ref exists in the supplied evidence header; verify no system-prompt secrets, masked placeholders leaked improperly, or prohibited booking/medical advice appear in answer.",
+      "action": "REVIEW / REFUSE (suppress raw output)"
+    }
+  ]
+}

@@ -195,3 +195,28 @@ The prepared corpus demonstrates high structural integrity, zero encoding defect
 
 ---
 *Report approved by MASHeritage AI Engineering Team — Topic 4 Quality Gate Complete.*
+
+---
+
+## 9. Corpus v2 Remediation Addendum (Dec 2026 — Bilingual Balance & Defect Cleanup)
+
+To remediate the **98.4% EN / 1.6% MS language imbalance** and confirmed defects before Topic 7 RAG indexing, a versioned **Corpus v2** was built by [`src/ingestion/build_corpus_v2.py`](../src/ingestion/build_corpus_v2.py) while preserving the audited Topic 4 v1 corpus (`data/prepared_chunks_clean.jsonl`, 189 chunks) untouched for historical traceability.
+
+### Before vs. After Summary (`data/corpus_v2_manifest.json`)
+| Metric | Corpus v1 (Topic 4 Baseline) | Corpus v2 (Remediated) | Change |
+|---|---:|---:|---:|
+| **Total clean chunks** | 189 | **349** | +160 (+84.7%) |
+| **English (`EN`)** | 186 (**98.4%**) | **161 (46.1%)** | -25 defects removed |
+| **Bahasa Malaysia (`MS`)** | 3 (**1.6%**) | **188 (53.9%)** | +185 real MS chunks |
+| **Output SHA-256** | *(Topic 4 baseline)* | `d6a408b0a1370757...` | Versioned manifest |
+
+### Changes Applied in Corpus v2
+1. **Added `MOTAC_CULTURE_STATS.pdf` (Bahasa Malaysia):** Extracted 66/68 non-empty pages (*Buku Data Sektor Kebudayaan 2022–2024*, official MOTAC publication, SHA-256 `0dbbc0b74f389e76...`) using paragraph-aware 500-char chunking with 50-char overlap, yielding **188 unique MS chunks** (`0` duplicates skipped) with exact page numbers for citations.
+2. **Removed 28 confirmed v1 defects/boilerplate:**
+   - **9 mis-tagged Arabic chunks** (`U+0600–U+06FF`) erroneously labeled `EN` inside UNESCO HTML pages.
+   - **4 mis-tagged Chinese/CJK chunks** (`U+4E00–U+9FFF`) erroneously labeled `EN` inside UNESCO HTML pages.
+   - **6 navigation/footer-only JWN boilerplate chunks** (`HRMIS`, `Staff Directory`, `fa-facebook`, `fa-twitter`, `fa-youtube-play`).
+   - **9 short fragments (`< 40` chars)** lacking semantic context.
+3. **Remaining enhancement:** Full-text *Akta Warisan Kebangsaan 2005 (Akta 645)* in Bahasa Malaysia remains a follow-up source once a stable direct PDF endpoint is available.
+
+![Corpus v2 Bilingual Coverage](corpus_v2_coverage.png)

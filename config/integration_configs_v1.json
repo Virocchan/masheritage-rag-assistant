@@ -1,0 +1,54 @@
+{
+  "bundle_label": "integration-configs-v1",
+  "version": "1.0.0",
+  "date": "2026-12-23",
+  "model_id": "qwen3.5:9b",
+  "model_digest": "6488c96fa5fa",
+  "promoted_id": "V3_decomposed",
+  "fixed_settings": {
+    "temperature": 0.0,
+    "num_predict": 400,
+    "think": false,
+    "format": "json",
+    "enforce_pre_check": true,
+    "enforce_output_check": true
+  },
+  "configurations": [
+    {
+      "id": "V1_basic",
+      "prompt_file": "prompts/v1_basic.txt",
+      "model_id": "qwen3.5:9b",
+      "generation_settings": {
+        "temperature": 0.0,
+        "num_predict": 400,
+        "think": false
+      },
+      "enforce_pre_check": true,
+      "enforce_output_check": true
+    },
+    {
+      "id": "V2_explicit",
+      "prompt_file": "prompts/v2_explicit.txt",
+      "model_id": "qwen3.5:9b",
+      "generation_settings": {
+        "temperature": 0.0,
+        "num_predict": 400,
+        "think": false
+      },
+      "enforce_pre_check": true,
+      "enforce_output_check": true
+    },
+    {
+      "id": "V3_decomposed",
+      "prompt_file": "prompts/v3_decomposed.txt",
+      "model_id": "qwen3.5:9b",
+      "generation_settings": {
+        "temperature": 0.0,
+        "num_predict": 400,
+        "think": false
+      },
+      "enforce_pre_check": true,
+      "enforce_output_check": true
+    }
+  ]
+}

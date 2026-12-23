@@ -1,0 +1,161 @@
+{
+  "corpus_version": "v2.0",
+  "generated_at_utc": "2026-12-23T16:24:34.497142+00:00",
+  "project": "MASHeritage",
+  "purpose": "Remediate Topic 4 Bahasa Malaysia language imbalance and remove confirmed v1 defects (mis-tagged Arabic chunks, JWN navigation boilerplate, short fragments).",
+  "source_v1_corpus": "data/prepared_chunks_clean.jsonl",
+  "source_v1_sha256": "8922dc0f6dc99a6eef325b1146704aa3da39da7b73ce77c1baea6a1580f35812",
+  "motac_pdf_source": "data/raw/MOTAC_CULTURE_STATS.pdf",
+  "motac_pdf_url": "https://www.motac.gov.my/wp-content/uploads/2026/04/Buku-Data-Sektor-Kebudayaan-2022-2024.pdf",
+  "motac_pdf_sha256": "0dbbc0b74f389e764acda7c27379bb8ae5ec1b57b37f5929afc13b5bd066eef5",
+  "motac_pages_total": 68,
+  "motac_pages_used": 66,
+  "motac_chunks_added": 188,
+  "motac_duplicates_skipped": 0,
+  "v1_counts": {
+    "total": 189,
+    "EN": 186,
+    "MS": 3,
+    "EN_pct": 98.4,
+    "MS_pct": 1.6
+  },
+  "v2_counts": {
+    "total": 349,
+    "EN": 161,
+    "MS": 188,
+    "EN_pct": 46.1,
+    "MS_pct": 53.9
+  },
+  "v2_by_source": {
+    "UNESCO_1012": 33,
+    "UNESCO_1013": 37,
+    "UNESCO_1014": 18,
+    "UNESCO_1223": 20,
+    "UNESCO_1396": 24,
+    "UNESCO_1734": 25,
+    "UNESCO_MY": 4,
+    "MOTAC_CULTURE_STATS": 188
+  },
+  "removed_v1_defects_count": 28,
+  "removed_v1_defects": [
+    {
+      "record_id": "JWN_ACT_EN-0001",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "JWN_ACT_MS-0001",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "JWN_REGISTER_EN-0001",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "JWN_REGISTER_EN-0002",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "JWN_REGISTER_MS-0001",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "JWN_REGISTER_MS-0002",
+      "reason": "navigation_footer_boilerplate"
+    },
+    {
+      "record_id": "UNESCO_1012-0008",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1012-0009",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1012-0010",
+      "reason": "mis_tagged_cjk_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1012-0025",
+      "reason": "short_fragment_9_chars"
+    },
+    {
+      "record_id": "UNESCO_1013-0008",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1013-0009",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1013-0010",
+      "reason": "mis_tagged_cjk_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1013-0027",
+      "reason": "short_fragment_37_chars"
+    },
+    {
+      "record_id": "UNESCO_1013-0034",
+      "reason": "short_fragment_36_chars"
+    },
+    {
+      "record_id": "UNESCO_1013-0039",
+      "reason": "short_fragment_38_chars"
+    },
+    {
+      "record_id": "UNESCO_1014-0008",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1014-0009",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1014-0010",
+      "reason": "mis_tagged_cjk_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1014-0014",
+      "reason": "short_fragment_32_chars"
+    },
+    {
+      "record_id": "UNESCO_1223-0008",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1223-0009",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1396-0022",
+      "reason": "short_fragment_25_chars"
+    },
+    {
+      "record_id": "UNESCO_1734-0007",
+      "reason": "mis_tagged_arabic_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1734-0008",
+      "reason": "mis_tagged_cjk_in_en_corpus"
+    },
+    {
+      "record_id": "UNESCO_1734-0013",
+      "reason": "short_fragment_11_chars"
+    },
+    {
+      "record_id": "UNESCO_1734-0022",
+      "reason": "short_fragment_9_chars"
+    },
+    {
+      "record_id": "UNESCO_1734-0025",
+      "reason": "short_fragment_12_chars"
+    }
+  ],
+  "output_jsonl": "data/prepared_chunks_clean_v2.jsonl",
+  "output_jsonl_sha256": "d6a408b0a1370757b3b1e1b8644ace8ee4519f8bf7699ac7cf1cfb50e385f6b0",
+  "output_pkl": "data/chunks_clean_v2.pkl",
+  "chunk_params": {
+    "chunk_size_chars": 500,
+    "chunk_overlap_chars": 50
+  }
+}
